@@ -4,6 +4,7 @@ services:
       context: .
       dockerfile: docker/Dockerfile
     environment:
+      JWT_SECRET: ${JWT_SECRET}
       DB_HOST: postgres
       DB_PORT: "5432"
       DB_NAME: ${WORKSPACES_DB_NAME}
@@ -46,7 +47,51 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./docker/postgres/init.sh:/docker-entrypoint-initdb.d/01-init.sh:ro
-  
+
+  postgres-test:
+    image: postgres:17
+    profiles: [ "test" ]
+    environment:
+      POSTGRES_DB: workspaces_test
+      POSTGRES_USER: test_user
+      POSTGRES_PASSWORD: test_password
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U test_user -d workspaces_test" ]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  workspaces-test:
+    profiles: [ "test" ]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    environment:
+      DB_HOST: postgres-test
+      DB_PORT: "5432"
+      DB_NAME: workspaces_test
+      DB_USER: test_user
+      DB_PASSWORD: test_password
+      JWT_SECRET: test-only-secret-not-for-production-123456
+    volumes:
+      - ./services/workspaces:/app/services/workspaces:ro
+    depends_on:
+      postgres-test:
+        condition: service_healthy
+    command:
+      - sh
+      - -ec
+      - |
+        uv run --locked yoyo apply --batch --no-config-file \
+          --database "postgresql+psycopg://test_user:test_password@postgres-test:5432/workspaces_test" \
+          services/workspaces/migrations
+
+        uv run --locked pytest \
+          -o pythonpath=services/workspaces \
+          services/workspaces/tests
+
   adminer:
     image: adminer
     restart: always

@@ -1,6 +1,7 @@
 import os
 
 import psycopg
+from psycopg import Connection
 from psycopg.rows import dict_row
 
 class DbConnector:

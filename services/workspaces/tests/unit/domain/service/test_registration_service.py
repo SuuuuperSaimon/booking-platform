@@ -4,9 +4,9 @@ from unittest.mock import MagicMock, Mock
 
 import pytest
 
-from services.workspaces.app.domain.error.user.empty_parameter_error import EmptyParameterError
+from services.workspaces.app.domain.error.user.empty_parameter_error import EmptyParametersError
 from services.workspaces.app.domain.service.registration.registration_service import RegistrationService
-import services.workspaces.app.infrastructure.database.user.user_repository as repository
+import services.workspaces.app.infrastructure.database.auth.user_repository as repository
 
 @pytest.mark.parametrize(
     "empty_field",
@@ -25,7 +25,7 @@ def test_create_user_rejects_empty_field(empty_field: str)-> None:
     service.conn = Mock()
     service.hasher = Mock()
 
-    with pytest.raises(EmptyParameterError) as error:
+    with pytest.raises(EmptyParametersError) as error:
         service.create_user(data)
 
     assert str(error.value) == f"{empty_field} cannot be empty"

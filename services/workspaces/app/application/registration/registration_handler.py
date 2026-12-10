@@ -4,7 +4,7 @@ from wsgiref.types import WSGIEnvironment
 
 from services.workspaces.app.domain.service.registration.registration_service import (
     RegistrationService,
-    EmptyParameterError,
+    EmptyParametersError,
 )
 
 class RegistrationHandle:
@@ -28,7 +28,7 @@ class RegistrationHandle:
 
         try:
             user = self.service.create_user(data)
-        except EmptyParameterError as error:
+        except EmptyParametersError as error:
             return 400, {"error": str(error)}
 
         return 201, {

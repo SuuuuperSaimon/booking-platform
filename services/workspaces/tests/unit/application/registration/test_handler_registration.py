@@ -4,11 +4,10 @@ from unittest.mock import Mock
 import json
 from io import BytesIO
 
-from services.workspaces.app.application.registration.handle_registration import RegistrationHandle
+from services.workspaces.app.application.registration.registration_handler import RegistrationHandle
 from services.workspaces.app.domain.error.user.empty_parameter_error import (
-    EmptyParameterError,
+    EmptyParametersError,
 )
-
 
 def test_successful(monkeypatch: pytest.MonkeyPatch) -> None:
     data = {
@@ -65,7 +64,7 @@ def test_failed_with_invalid_json() -> None:
 
     handler.service.create_user.assert_not_called()
 
-def test_failed_with_wrong_service() -> None:
+def test_failed_with_service_error() -> None:
     data = {
         "email": "test@example.com",
         "password": "example-password",
@@ -82,7 +81,7 @@ def test_failed_with_wrong_service() -> None:
 
     handler = RegistrationHandle()
     handler.service = Mock()
-    handler.service.create_user.side_effect = EmptyParameterError("username")
+    handler.service.create_user.side_effect = EmptyParametersError(["username"])
 
     status, response = handler.handle_register_user(environ)
 

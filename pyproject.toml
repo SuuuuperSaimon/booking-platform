@@ -8,6 +8,7 @@ dependencies = [
     "argon2-cffi>=23.1",
     "gunicorn>=26.2.0",
     "yoyo-migrations==9.0.0",
+    "pyjwt>=2.15.1",
 ]
 
 [dependency-groups]
@@ -15,6 +16,7 @@ dev = [
     "pytest>=8.3",
     "ruff>=0.7",
     "mypy>=1.13",
+    "webtest>=3.0.7",
 ]
 
 [tool.uv]

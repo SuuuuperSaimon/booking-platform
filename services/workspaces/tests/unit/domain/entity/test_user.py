@@ -1,6 +1,6 @@
 from services.workspaces.app.domain.entity.user import User
 
-def test_successful()-> None:
+def test_successful() -> None:
     id = 'some-random-uuid'
     email = 'test@mail.com'
     password = 'some-password'

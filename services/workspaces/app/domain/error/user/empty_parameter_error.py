@@ -1,7 +1,6 @@
-class EmptyParameterError(Exception):
-    def __init__(self, parameter: str) -> None:
-        self.message = f"{parameter} cannot be empty"
-        super().__init__(self.message)
+class EmptyParametersError(Exception):
+    def __init__(self, parameters: list[str]) -> None:
+        self.parameters = parameters
 
-    def __str__(self):
-        return f"{self.message}"
+        for parameter in parameters:
+            super().__init__(f"{parameter} cannot be empty")

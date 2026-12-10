@@ -1,4 +1,4 @@
-# Booking Platform
+ссс# Booking Platform
 
 Учебный монорепозиторий с двумя независимыми HTTP-сервисами: `workspaces` и `events`.
 Каждый сервис имеет собственную базу и пользователя PostgreSQL.

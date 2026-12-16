@@ -1,7 +1,7 @@
 from datetime import datetime, timezone, timedelta
 import os
 import jwt
-from services.workspaces.app.domain.service.login.access_token_service import AccessTokenService
+from services.workspaces.app.domain.service.auth.login.access_token_service import AccessTokenService
 
 
 def test_successful() -> None:

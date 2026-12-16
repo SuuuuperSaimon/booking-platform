@@ -18,7 +18,7 @@ class SessionService:
             user_id: UUID,
             token_data: dict[str, Any]
     ) -> str:
-        token_hash = hashlib.sha256(token_data["access_token"].encode("utf-8")).hexdigest()
+        token_hash = hashlib.sha256(token_data["access_token"].encode("utf-8")).digest()
 
         session = Session(
             id=uuid4(),
@@ -29,3 +29,6 @@ class SessionService:
         )
 
         return self.repository.save(session)
+
+    def get_session(self):
+        pass

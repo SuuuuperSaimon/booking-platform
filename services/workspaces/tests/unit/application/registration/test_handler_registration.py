@@ -4,7 +4,7 @@ from unittest.mock import Mock
 import json
 from io import BytesIO
 
-from services.workspaces.app.application.registration.registration_handler import RegistrationHandle
+from services.workspaces.app.application.auth.registration.registration_handler import RegistrationHandle
 from services.workspaces.app.domain.error.user.empty_parameter_error import (
     EmptyParametersError,
 )

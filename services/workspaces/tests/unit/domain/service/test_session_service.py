@@ -1,9 +1,8 @@
 from unittest.mock import MagicMock
-from uuid import UUID
 
 import pytest
 
-from services.workspaces.app.domain.service.login.session_service import SessionService
+from services.workspaces.app.domain.service.auth.login.session_service import SessionService
 import services.workspaces.app.infrastructure.database.auth.session_repository as repository
 
 def test_successful(monkeypatch: pytest.MonkeyPatch) -> None:

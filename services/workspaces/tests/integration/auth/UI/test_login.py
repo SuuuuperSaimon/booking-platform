@@ -1,7 +1,3 @@
-from uuid import uuid4
-
-import pytest
-
 def test_successful(config, registered_user) -> None:
     response = config.post_json(
         url="/auth/login",
@@ -25,26 +21,6 @@ def test_failed_with_credentials(config) -> None:
 
     assert response.json == {
         "error": "Invalid email or password",
-    }
-
-@pytest.fixture
-def registered_user(config):
-    email = f"test-{uuid4()}@example.com"
-    password = "test-password-123"
-
-    config.post_json(
-        "/users",
-        {
-            "email": email,
-            "password": password,
-            "username": "Test user",
-        },
-        status=201,
-    )
-
-    return {
-        "email": email,
-        "password": password,
     }
 
 

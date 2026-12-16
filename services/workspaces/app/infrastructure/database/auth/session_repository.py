@@ -27,3 +27,15 @@ class SessionRepository:
         cur = self.cur.execute("SELECT * FROM sessions WHERE id = %s", (session_id,))
 
         return cur.fetchone()
+
+    def get_by_token_hash(self, token_hash: bytes):
+        cur = self.cur.execute(
+            """
+            SELECT id, user_id, expires_at, revoked_at
+            FROM sessions 
+            WHERE token_hash = %s
+            """,
+            (token_hash,),
+        )
+
+        return cur.fetchone()

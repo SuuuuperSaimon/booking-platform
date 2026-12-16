@@ -2,7 +2,7 @@ import json
 from io import BytesIO
 from unittest.mock import Mock
 
-from services.workspaces.app.application.login.login_handler import LoginHandler
+from services.workspaces.app.application.auth.login.login_handler import LoginHandler
 from services.workspaces.app.domain.error.user.invalid_credentials_error import InvalidCredentialsError
 
 

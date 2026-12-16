@@ -8,12 +8,24 @@ class UserRepository:
         self.connection = connection
         self.cur = self.connection.cursor()
 
+    def get_by_id(self, id: str) -> Row | None:
+        cur = self.cur.execute(
+            """
+            SELECT u.id, u.email, u.display_name as username 
+            FROM users AS u 
+            WHERE u.id = %s
+            """,
+            (id,)
+        )
+
+        return cur.fetchone()
+
     def find_user_by_email(self, email: str) -> Row | None:
         cur = self.cur.execute(
             """
             SELECT u.id, u.email, u.password, u.display_name as username 
             FROM users AS u 
-            WHERE email = %s
+            WHERE u.email = %s
             """,
             (email,)
         )

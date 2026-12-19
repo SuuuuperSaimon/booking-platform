@@ -2,17 +2,16 @@ import json
 
 from wsgiref.types import WSGIEnvironment
 
-from services.workspaces.app.domain.service.login.login_service import (
-    LoginService,
+from services.workspaces.app.domain.service.auth.registration.registration_service import (
+    RegistrationService,
+    EmptyParametersError,
 )
-from services.workspaces.app.domain.error.user.invalid_credentials_error import InvalidCredentialsError
 
-
-class LoginHandler:
+class RegistrationHandle:
     def __init__(self) -> None:
-        self.service = LoginService()
+        self.service = RegistrationService()
 
-    def handle_login_user(self, environ: WSGIEnvironment):
+    def handle_register_user(self, environ: WSGIEnvironment):
         content_type = environ.get("CONTENT_TYPE", "")
         media_type = content_type.split(";", 1)[0].strip().lower()
 
@@ -28,8 +27,12 @@ class LoginHandler:
             return 400, {"error": "Invalid JSON"}
 
         try:
-            response = self.service.login(data)
-        except InvalidCredentialsError:
-            return 401, {"error": "Invalid email or password"}
+            user = self.service.create_user(data)
+        except EmptyParametersError as error:
+            return 400, {"error": str(error)}
 
-        return 200, response
+        return 201, {
+            "id": str(user["id"]),
+            "username": user["username"],
+            "created_at": user["created_at"].isoformat(),
+        }

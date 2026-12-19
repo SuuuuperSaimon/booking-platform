@@ -5,7 +5,7 @@ from unittest.mock import MagicMock, Mock
 import pytest
 
 from services.workspaces.app.domain.error.user.empty_parameter_error import EmptyParametersError
-from services.workspaces.app.domain.service.login.login_service import LoginService
+from services.workspaces.app.domain.service.auth.login.login_service import LoginService
 import services.workspaces.app.infrastructure.database.auth.user_repository as repository
 from services.workspaces.app.domain.error.user.invalid_credentials_error import InvalidCredentialsError
 

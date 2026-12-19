@@ -4,8 +4,8 @@ from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError
 
 from services.workspaces.app.domain.error.user.empty_parameter_error import EmptyParametersError
-from services.workspaces.app.domain.service.login.access_token_service import AccessTokenService
-from services.workspaces.app.domain.service.login.session_service import SessionService
+from services.workspaces.app.domain.service.auth.login.access_token_service import AccessTokenService
+from services.workspaces.app.domain.service.auth.login.session_service import SessionService
 from services.workspaces.app.infrastructure.database.db_connnector import DbConnector
 from services.workspaces.app.infrastructure.database.auth.user_repository import UserRepository
 

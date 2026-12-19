@@ -5,7 +5,7 @@ from unittest.mock import MagicMock, Mock
 import pytest
 
 from services.workspaces.app.domain.error.user.empty_parameter_error import EmptyParametersError
-from services.workspaces.app.domain.service.registration.registration_service import RegistrationService
+from services.workspaces.app.domain.service.auth.registration.registration_service import RegistrationService
 import services.workspaces.app.infrastructure.database.auth.user_repository as repository
 
 @pytest.mark.parametrize(

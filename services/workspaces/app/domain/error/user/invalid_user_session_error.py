@@ -1,0 +1,2 @@
+class InvalidUserSessionError(Exception):
+    pass
